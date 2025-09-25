@@ -1,11 +1,11 @@
 from pico2d import *
 
-open_canvas()
+open_canvas(1000, 800)
 background = load_image('TUK_GROUND.png')
 character = load_image('animation_sheet.png')
 
-x = 400
-y = 300
+x = 500
+y = 400
 dir_x = 0
 dir_y = 0
 is_running = False
@@ -63,7 +63,7 @@ def idle_direction():
     pass
 
 while True:
-    background.draw(400, 300)
+    background.draw(500, 400)
     is_running = (dir_x != 0 or dir_y != 0)
     if is_running:
         move_direction()
@@ -73,18 +73,18 @@ while True:
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
-    if 0 <= x <= 800 and 0 <= y <= 600:
+    if 0 <= x <= 1000 and 0 <= y <= 800:
         x += dir_x * 5
         y += dir_y * 5
     else:
         if x < 0:
             x = 0
-        elif x > 800:
-            x = 800
+        elif x > 1000:
+            x = 1000
         if y < 0:
             y = 0
-        elif y > 600:
-            y = 600
+        elif y > 800:
+            y = 800
     delay(0.05)
     if is_exit:
         break
