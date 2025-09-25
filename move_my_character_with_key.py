@@ -58,10 +58,15 @@ def move_direction():
     else:
         character.clip_draw(frame * 100, 0, 100, 100, x, y)
 
+def idle_direction():
+    pass
+
 while True:
     background.draw(400, 300)
-
-    move_direction()
+    if is_running:
+        move_direction()
+    else:
+        idle_direction()
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
