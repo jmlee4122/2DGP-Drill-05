@@ -71,6 +71,7 @@ while True:
     if is_running:
         move_direction()
     else:
+        frame = 0
         idle_direction()
     update_canvas()
     handle_events()
