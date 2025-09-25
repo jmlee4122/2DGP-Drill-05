@@ -47,10 +47,6 @@ def handle_events():
             elif event.key == SDLK_DOWN:
                 dir_y += 1
 
-        if dir_x == 0 and dir_y == 0:
-            is_running = False
-
-
 def move_direction():
     global is_dir_right
     if is_dir_right:
@@ -68,6 +64,7 @@ def idle_direction():
 
 while True:
     background.draw(400, 300)
+    is_running = (dir_x != 0 or dir_y != 0)
     if is_running:
         move_direction()
     else:
