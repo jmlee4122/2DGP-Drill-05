@@ -52,21 +52,23 @@ def handle_events():
 
 
 def move_direction():
-    pass
+    global is_dir_right
+    if is_dir_right:
+        character.clip_draw(frame * 100, 100, 100, 100, x, y)
+    else:
+        character.clip_draw(frame * 100, 0, 100, 100, x, y)
 
 while True:
     background.draw(400, 300)
 
-    # character.clip_draw(frame * 100, 100, 100, 100, x, y)
     move_direction()
-
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
     x += dir_x * 5
     y += dir_y * 5
     delay(0.05)
-    print(is_dir_right)
+
     if is_exit:
         break
     pass
