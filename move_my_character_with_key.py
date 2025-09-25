@@ -59,6 +59,11 @@ def move_direction():
         character.clip_draw(frame * 100, 0, 100, 100, x, y)
 
 def idle_direction():
+    global is_dir_right
+    if is_dir_right:
+        character.clip_draw(0, 300, 100, 100, x, y)
+    else:
+        character.clip_draw(0, 200, 100, 100, x, y)
     pass
 
 while True:
