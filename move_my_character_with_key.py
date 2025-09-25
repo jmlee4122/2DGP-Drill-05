@@ -76,10 +76,19 @@ while True:
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
-    x += dir_x * 5
-    y += dir_y * 5
+    if 0 <= x <= 800 and 0 <= y <= 600:
+        x += dir_x * 5
+        y += dir_y * 5
+    else:
+        if x < 0:
+            x = 0
+        elif x > 800:
+            x = 800
+        if y < 0:
+            y = 0
+        elif y > 600:
+            y = 600
     delay(0.05)
-
     if is_exit:
         break
     pass
