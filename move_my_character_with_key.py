@@ -10,10 +10,11 @@ dir_x = 0
 dir_y = 0
 is_running = False
 is_exit = False
+is_dir_right = True
 frame = 0
 
 def handle_events():
-    global dir_x, dir_y, is_running, is_exit
+    global dir_x, dir_y, is_running, is_exit, is_dir_right
     events = get_events()
     for event in events:
         if event.type == SDL_QUIT:
@@ -21,9 +22,11 @@ def handle_events():
         elif event.type == SDL_KEYDOWN:
             if event.key == SDLK_RIGHT:
                 dir_x += 1
+                is_dir_right = True
                 is_running = True
             elif event.key == SDLK_LEFT:
                 dir_x -= 1
+                is_dir_right = False
                 is_running = True
             elif event.key == SDLK_UP:
                 dir_y += 1
@@ -48,18 +51,22 @@ def handle_events():
             is_running = False
 
 
-
+def move_direction():
+    pass
 
 while True:
     background.draw(400, 300)
-    character.clip_draw(frame * 100, 100, 100, 100, x, y)
+
+    # character.clip_draw(frame * 100, 100, 100, 100, x, y)
+    move_direction()
+
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
     x += dir_x * 5
     y += dir_y * 5
     delay(0.05)
-
+    print(is_dir_right)
     if is_exit:
         break
     pass
